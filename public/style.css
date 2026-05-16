@@ -1,0 +1,147 @@
+/* public/style.css */
+/* This is a VERY BASIC and beginner-friendly style sheet.
+   Every rule is simple and easy to understand.
+   No complex layouts, no fancy effects — just clean and clear!
+*/
+
+/* 1. Global settings - using a standard font and removing extra spacing */
+body {
+  /* Use plain system fonts that every computer has */
+  font-family: Arial, Helvetica, sans-serif;
+  /* White background makes everything clean */
+  background-color: #ffffff;
+  /* Natural black text for good readability */
+  color: #000000;
+  /* Remove default margin and add some space around content */
+  margin: 0;
+  padding: 20px;
+}
+
+/* 2. Header styling - simple and clear */
+header {
+  /* No background color - just plain text */
+  background-color: transparent;
+  /* Add a simple line at the bottom to separate header from content */
+  border-bottom: 2px solid #cccccc;
+  /* Some space inside the header */
+  padding: 15px 0;
+  /* Center the text */
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+}
+
+/* 3. Navigation links - classic underlined links */
+nav a {
+  color: #0000ee;  /* Standard blue link color */
+  text-decoration: underline;  /* Always show underline so it's clear it's a link */
+  margin: 0 12px;
+  font-size: 18px;
+}
+
+nav a:hover {
+  color: #ff0000;  /* Simple red on hover - easy to see */
+  text-decoration: underline;
+}
+
+/* 4. Main content area - simple width and spacing */
+main {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* 5. Section boxes - each piece of content has a light border */
+section {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+section h2 {
+  margin-top: 0;
+  color: #222222;
+  font-size: 26px;
+  border-left: 5px solid #aaaaaa;
+  padding-left: 12px;
+}
+
+/* 6. Basic button style - looks like a simple rectangle */
+.button {
+  display: inline-block;
+  background-color: #eeeeee;
+  color: #000000;
+  border: 1px solid #999999;
+  padding: 8px 16px;
+  text-decoration: none;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.button:hover {
+  background-color: #dddddd;
+  border-color: #666666;
+}
+
+/* 7. Form elements - very basic and readable */
+form {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+}
+
+label {
+  font-weight: bold;
+}
+
+input, textarea {
+  border: 1px solid #cccccc;
+  padding: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  width: 95%;
+  max-width: 400px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #eeeeee;
+  border: 1px solid #999999;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #dddddd;
+}
+
+/* 8. Footer - simple line above and centered text */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid #cccccc;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* 9. Lists - plain bullets with spacing */
+ul {
+  margin: 12px 0;
+  padding-left: 30px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+/* 10. Images will never overflow (if you add any later) */
+img {
+  max-width: 100%;
+  height: auto;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "assignment-6-simple-node-server",
+  "version": "1.0.0",
+  "description": "A basic Node.js web server assignment using the http module.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
