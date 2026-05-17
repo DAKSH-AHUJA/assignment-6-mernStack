@@ -7,5 +7,15 @@
     "start": "node server.js"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DAKSH-AHUJA/assignment-6-mernStack.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DAKSH-AHUJA/assignment-6-mernStack/issues"
+  },
+  "homepage": "https://github.com/DAKSH-AHUJA/assignment-6-mernStack#readme"
 }
