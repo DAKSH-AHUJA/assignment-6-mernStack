@@ -4,52 +4,48 @@ const path = require("path");
 
 const port = 3000;
 
-// Try to read an HTML file and send it to the browser
-async function showPage(res, pageName, statusCode) {
+async function sendHtml(res, filename, status) {
   try {
-    const fileLocation = path.join(__dirname, "pages", pageName);
-    const page = await fs.readFile(fileLocation);
-    res.writeHead(statusCode, { "Content-Type": "text/html" });
-    res.end(page);
+    const filePath = path.join(__dirname, "pages", filename);
+    const data = await fs.readFile(filePath);
+    res.writeHead(status, { "Content-Type": "text/html" });
+    res.end(data);
   } catch (err) {
-    // If file is missing or can't be read
     res.writeHead(500, { "Content-Type": "text/html" });
-    res.end("<h1>Server Error</h1>");
+    res.end("<h1>Server error</h1>");
   }
 }
 
-// Send the CSS file
-async function showCss(res) {
+async function sendCss(res) {
   try {
-    const cssLocation = path.join(__dirname, "public", "style.css");
-    const cssFile = await fs.readFile(cssLocation);
+    const cssPath = path.join(__dirname, "public", "style.css");
+    const css = await fs.readFile(cssPath);
     res.writeHead(200, { "Content-Type": "text/css" });
-    res.end(cssFile);
+    res.end(css);
   } catch (err) {
-    res.writeHead(500, { "Content-Type": "text/plain" });
-    res.end("CSS file not found");
+    res.writeHead(500);
+    res.end("CSS missing");
   }
 }
 
-// Create the server
-const server = http.createServer(async function (req, res) {
-  let myUrl = req.url;
+const server = http.createServer(async (req, res) => {
+  const url = req.url;
 
-  if (myUrl === "/" || myUrl === "/home") {
-    await showPage(res, "home.html", 200);
-  } else if (myUrl === "/about") {
-    await showPage(res, "about.html", 200);
-  } else if (myUrl === "/contact") {
-    await showPage(res, "contact.html", 200);
-  } else if (myUrl === "/services") {
-    await showPage(res, "services.html", 200);
-  } else if (myUrl === "/style.css") {
-    await showCss(res);
+  if (url === "/" || url === "/home") {
+    await sendHtml(res, "home.html", 200);
+  } else if (url === "/about") {
+    await sendHtml(res, "about.html", 200);
+  } else if (url === "/contact") {
+    await sendHtml(res, "contact.html", 200);
+  } else if (url === "/services") {
+    await sendHtml(res, "services.html", 200);
+  } else if (url === "/style.css") {
+    await sendCss(res);
   } else {
-    await showPage(res, "404.html", 404);
+    await sendHtml(res, "404.html", 404);
   }
 });
 
-server.listen(port, function () {
-  console.log("Server started on port " + port);
+server.listen(port, () => {
+  console.log("Server running on port " + port);
 });
